@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { HiX } from "react-icons/hi";
 import { RiMenu3Fill } from "react-icons/ri";
+import { useAuth } from "../context/AuthContext";
 import logo from "../assets/Icons/logo 1.png";
 
 const navLinks = [
@@ -23,6 +24,8 @@ const getLinkClass = ({ isActive }) =>
 
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
+
+    const { user, loading, logout } = useAuth()
 
     return (
         <div className="px-4 sm:px-8 lg:px-20 py-2 flex items-center justify-between relative">
