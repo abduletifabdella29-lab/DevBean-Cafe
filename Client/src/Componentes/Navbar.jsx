@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { HiX } from "react-icons/hi";
 import { RiMenu3Fill } from "react-icons/ri";
 import { useAuth } from "../context/AuthContext";
@@ -26,6 +26,7 @@ function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const { user, loading, logout } = useAuth()
+    const navigate = useNavigate()
 
     return (
         <div className="px-4 sm:px-8 lg:px-20 py-2 flex items-center justify-between relative">
