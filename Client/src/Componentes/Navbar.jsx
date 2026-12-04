@@ -20,6 +20,12 @@ const baseClass =
 const getLinkClass = ({ isActive }) =>
     `${baseClass} ${isActive ? "text-[#FFB74D] after:w-full" : "text-[#C3C3C6] after:w-0"}`;
 
+const logoutButtonClass =
+    "border border-red-600 rounded-full w-[100px] py-2 text-center text-red-600 text-[13px] font-serif tracking-wide bg-transparent hover:bg-red-600 hover:text-white hover:shadow-[0_0_15px_rgba(220,38,38,0.4)] transition-all duration-300 ease-in-out cursor-pointer";
+
+const loginButtonClass =
+    "border border-[#FFB74D] rounded-full w-[100px] py-2 text-center text-[#FFB74D] text-[13px] font-serif tracking-wide bg-transparent hover:bg-[#FFB74D] hover:text-black hover:shadow-[0_0_15px_rgba(255,183,77,0.4)] transition-all duration-300 ease-in-out cursor-pointer";
+
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -39,7 +45,7 @@ function Navbar() {
         <button
             type="button"
             onClick={handleLogout}
-            className="border border-red-600 rounded-full px-5 py-2 text-red-600 text-[13px] font-serif tracking-wide bg-transparent hover:bg-red-600 hover:text-white hover:shadow-[0_0_15px_rgba(220,38,38,0.4)] transition-all duration-300 ease-in-out cursor-pointer"
+            className={logoutButtonClass}
         >
             LOGOUT
         </button>
@@ -47,7 +53,7 @@ function Navbar() {
         <Link
             to="/login"
             onClick={() => setMenuOpen(false)}
-            className="border border-[#FFB74D] rounded-full px-5 py-2 text-[#FFB74D] text-[13px] font-serif tracking-wide hover:bg-[#FFB74D] hover:text-black transition-all duration-300 ease-in-out"
+            className={loginButtonClass}
         >
             LOGIN
         </Link>
