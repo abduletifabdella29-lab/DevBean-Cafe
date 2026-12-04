@@ -37,7 +37,7 @@ function Navbar() {
             await logout();
         } finally {
             setMenuOpen(false);
-            navigate("/login");
+            // navigate("/login");
         }
     }
 
