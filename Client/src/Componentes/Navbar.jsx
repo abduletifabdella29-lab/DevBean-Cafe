@@ -28,6 +28,15 @@ function Navbar() {
     const { user, loading, logout } = useAuth()
     const navigate = useNavigate()
 
+    async function handleLogout() {
+        try {
+            await logout()
+        } finally {
+            setMenuOpen(false)
+            navigate('/login')
+        }
+    }
+    
     return (
         <div className="px-4 sm:px-8 lg:px-20 py-2 flex items-center justify-between relative">
             {/* Logo */}
