@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { HiX } from "react-icons/hi";
 import { RiMenu3Fill } from "react-icons/ri";
 import banner from "../assets/Images/banner.png";
+import { useAuth } from "../context/AuthContext.jsx";
 import logo from "../assets/Icons/logo 1.png";
 
 function HeroSection() {
