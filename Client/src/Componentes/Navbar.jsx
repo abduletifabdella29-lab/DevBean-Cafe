@@ -36,7 +36,26 @@ function Navbar() {
             navigate('/login')
         }
     }
-    
+
+    const authButton = loading ? null : user ?
+        (
+            <button
+            type="button"
+            onClick={handleLogout}
+            className="border border-red-600 rounded-full px-5 py-2 text-red-600 text-[13px] font-serif tracking-wide bg-transparent hover:bg-red-600 hover:text-white hover:shadow-[0_0_15px_rgba(220,38,38,0.4)] transition-all duration-300 ease-in-out cursor-pointer"
+            >
+                LOGOUT
+            </button>
+        ) : (
+            <Link
+            to={"/login"}
+            onClick={() => setMenuOpen(false)}
+            className="border border-[#FFB74D] rounded-full px-5 py-2 text-[#FFB74D] text-[13px] font-serif tracking-wide hover:bg-[#FFB74D] hover:text-black transition-all duration-300 ease-in-out"
+            >
+                LOGIN
+            </Link>
+        );
+
     return (
         <div className="px-4 sm:px-8 lg:px-20 py-2 flex items-center justify-between relative">
             {/* Logo */}
