@@ -12,5 +12,9 @@ export default function ProtectedRoute() {
             </p>
         )
     }
+
+    if (user) {
+        return <Navigate to="/login" replace state={{ from: location.pathname }}/>
+    }
     
 }
