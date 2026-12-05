@@ -9,6 +9,7 @@ import NotFound from './Pages/NotFound.jsx'
 import Cart from './Pages/Cart/Cart.jsx'
 import Login from './Pages/Login/Login.jsx'
 import Register from './Pages/Register/Register.jsx'
+import ProtectedRoute from './Componentes/ProtectedRoute.jsx'
 
 function App() {
     return (
@@ -19,12 +20,15 @@ function App() {
                 <Route path="/shop" element={<Shop />} />
                 <Route path="/menu" element={<Menu />} />
                 <Route path="/product/:id" element={<Detail />} />
-                <Route path="/cart"  element={<Cart />} />
+                 {/* Pages that need a logged-in user */}
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/cart" element={<Cart />} />
+                    {/* /orders and /profile will be added here later */}
+                </Route>
                 <Route path="/login" element={<Login />} />
                 <Route path='/register' element={<Register/>} />
+                <Route path="*" element={<NotFound />} />
             </Route>
-
-            <Route path="*" element={<NotFound />} />
         </Routes>
     )
 }
