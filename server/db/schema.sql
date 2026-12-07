@@ -23,7 +23,7 @@ CREATE TABLE categories (
     icon VARCHAR(10)
 ) DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS products (
+CREATE TABLE products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     description TEXT,
