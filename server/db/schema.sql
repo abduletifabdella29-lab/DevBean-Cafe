@@ -22,3 +22,13 @@ CREATE TABLE categories (
     name VARCHAR(50) NOT NULL UNIQUE,
     icon VARCHAR(10)
 ) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    price DECIMAL(10,2) NOT NULL,
+    image VARCHAR(255),
+    category_id INT NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES categories(id)
+) DEFAULT CHARSET=utf8mb4;
