@@ -11,3 +11,7 @@ export async function getAllProducts() {
 
     return rows
 }
+
+export async function getAllCategories() {
+
+}
