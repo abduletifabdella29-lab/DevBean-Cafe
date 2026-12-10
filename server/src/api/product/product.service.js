@@ -13,5 +13,9 @@ export async function getAllProducts() {
 }
 
 export async function getAllCategories() {
+    const [rows] = await pool.query(
+        'SELECT id, name, icon FROM categories ORDER BY id'
+    )
 
+    return rows
 }
