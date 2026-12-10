@@ -8,4 +8,6 @@ export async function getAllProducts() {
          JOIN categories c ON c.id = p.category_id
          ORDER BY p.id`
     )
+
+    return rows
 }
