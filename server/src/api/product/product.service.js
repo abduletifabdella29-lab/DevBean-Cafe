@@ -22,6 +22,13 @@ export async function getAllCategories() {
 
 export async function getProductById() {
     const [rows] = await pool.query(
-        ``
+        `SELECT p.id, p.name, p.description, p.price, p.image,
+                c.name AS category
+         FROM products p
+         JOIN categories c ON c.id = p.category_id
+         WHERE p.id = ?`,
+        [id]
     )
+
+    return rows[0]
 }
