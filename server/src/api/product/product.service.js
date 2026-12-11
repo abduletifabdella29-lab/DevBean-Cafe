@@ -20,7 +20,7 @@ export async function getAllCategories() {
     return rows
 }
 
-export async function getProductById() {
+export async function getProductById(id) {
     const [rows] = await pool.query(
         `SELECT p.id, p.name, p.description, p.price, p.image,
                 c.name AS category
