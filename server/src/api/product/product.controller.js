@@ -11,3 +11,9 @@ export async function getProducts(req, res) {
 
     res.json(products)
 }
+
+export async function getCategories(req, res) {
+    const categories = await getAllCategories()
+
+    res.json(categories)
+}
