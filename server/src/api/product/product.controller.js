@@ -24,4 +24,12 @@ export async function getProduct(req, res) {
     if(!Number.isInteger(id) || id < 1) {
         throw httpError(400, 'product id must be a positive number')
     }
+
+    const product = await getProductById(id)
+
+    if(!product) {
+        throw httpError(404, 'Product not found')
+    }
+
+    res.json(product)
 }
