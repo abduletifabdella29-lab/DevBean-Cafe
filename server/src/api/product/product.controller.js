@@ -5,3 +5,9 @@ function httpError(status, message) {
     err.status = status
     return err  
 }
+
+export async function getProducts(req, res) {
+    const products = await getAllProducts()
+
+    res.json(products)
+}
