@@ -17,3 +17,11 @@ export async function getCategories(req, res) {
 
     res.json(categories)
 }
+
+export async function getProduct(req, res) {
+    const id = Number(req.params.id)
+
+    if(!Number.isInteger(id) || id < 1) {
+        throw httpError(400, 'product id must be a positive number')
+    }
+}
