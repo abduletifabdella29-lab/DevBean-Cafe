@@ -1,4 +1,4 @@
-import { getAllProducts, getAllCategories, getProductById } from './product.service'
+import { getAllProducts, getAllCategories, getProductById } from './product.service.js'
 
 function httpError(status, message) {
     const err = new Error(message)
