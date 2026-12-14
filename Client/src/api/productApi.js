@@ -20,3 +20,7 @@ export function fetchProducts() {
 export function fetchCatagories() {
     return request('/products/categories')
 }
+
+export function fetchProduct(id) {
+    return request(`/products/${id}`)
+}
