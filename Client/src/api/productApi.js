@@ -12,3 +12,7 @@ async function request(path) {
 
     return data
 }
+
+export function fetchProducts() {
+    return request('/products')
+}
