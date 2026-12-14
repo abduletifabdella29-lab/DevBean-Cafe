@@ -16,3 +16,7 @@ async function request(path) {
 export function fetchProducts() {
     return request('/products')
 }
+
+export function fetchCatagories() {
+    return request('/products/categories')
+}
