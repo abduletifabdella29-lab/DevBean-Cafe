@@ -1,8 +1,7 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom';
-import { categories, products } from './ShopData.js'
-import { fetchReviews } from '../../api/ReviewApi.js'
+import { fetchCategories, fetchProducts } from '../../api/productApi.js'
 
 export default function Shop() {
 
