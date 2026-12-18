@@ -5,6 +5,7 @@ import { fetchCategories, fetchProducts } from '../../api/productApi.js'
 
 export default function Shop() {
 
+    const [products, setProducts] = useState([])
     const [active, setActive] = useState('All');
     const [reviewsByProduct, setReviewsByProduct] = useState({})
 
