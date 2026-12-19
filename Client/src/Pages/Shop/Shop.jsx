@@ -8,7 +8,6 @@ export default function Shop() {
     const [products, setProducts] = useState([])
     const [categories, setCategories] = useState([])
     const [active, setActive] = useState('All');
-    const [reviewsByProduct, setReviewsByProduct] = useState({})
 
     const filtered =
         active === 'All' ? products : products.filter((p) => p.category === active)
