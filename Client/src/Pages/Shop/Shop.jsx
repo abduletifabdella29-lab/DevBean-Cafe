@@ -37,6 +37,10 @@ export default function Shop() {
         }
 
         load()
+
+        return () => {
+            ignore = true
+        }
         
     }, [])
 
