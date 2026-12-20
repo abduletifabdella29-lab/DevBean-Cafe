@@ -14,24 +14,28 @@ export default function Shop() {
     const filtered =
         active === 'All' ? products : products.filter((p) => p.category === active)
 
-    useEffect (() => {
-        async function loadReviews() {
-            const results = await Promise.all(
-                products.map(async (p) => {
-                    try {
-                        const reviews = await fetchReviews(p.id)
+    // Load the products and the categories together when the page opens
+    useEffect(() => {
+        let ignore = false
 
-                        return [p.id, reviews]
-                    } catch {
-                        return [p.id, []]
-                    }
-                }) 
-            )
-            setReviewsByProduct(Object.fromEntries(results))
+        async function load() {
+            try {
+                const [productsData, categoriesData] = await Promise.all([
+                    fetchProducts(),
+                    fetchCategories(),
+                ])
+
+                if (!ignore) {
+                    setProducts(productsData)
+                    setCategories(categoriesData)
+                }
+            } catch (err) {
+                if (!ignore) setError(err.message)
+            } finally {
+                if (!ignore) setLoading(false)
+            }
         }
-
-        loadReviews()
-    },[])
+    }, [])
 
     function calculateAverageRating(reviewList){
         const total = reviewList.reduce(
