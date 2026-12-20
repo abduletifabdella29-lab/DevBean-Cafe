@@ -14,7 +14,7 @@ export default function Shop() {
     const filtered =
         active === 'All' ? products : products.filter((p) => p.category === active)
 
-    // Load the products and the categories together when the page opens
+    //Load the products and the categories together when the page opens
     useEffect(() => {
         let ignore = false
 
@@ -35,6 +35,9 @@ export default function Shop() {
                 if (!ignore) setLoading(false)
             }
         }
+
+        load()
+        
     }, [])
 
     function calculateAverageRating(reviewList){
