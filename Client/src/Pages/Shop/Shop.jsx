@@ -44,6 +44,9 @@ export default function Shop() {
         
     }, [])
 
+    // "All" is only a filter, it is not stored in the database
+    const allCategories = [{ name: 'All', icon: '🍽️' }, ...categories]
+
     function calculateAverageRating(reviewList){
         const total = reviewList.reduce(
             (sum, review) => sum + Number(review.rating),0)
