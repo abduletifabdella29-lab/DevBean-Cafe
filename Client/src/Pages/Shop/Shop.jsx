@@ -91,7 +91,7 @@ export default function Shop() {
                                 {p.name}
                             </h3>
                             <p className="text-[#FFB74D] text-[14px] mt-4 ml-auto">
-                                ★ {calculateAverageRating(reviewsByProduct[p.id] || []).toFixed(1)}
+                               // ★ {calculateAverageRating(reviewsByProduct[p.id] || []).toFixed(1)}
                             </p>
                         </div>
 
