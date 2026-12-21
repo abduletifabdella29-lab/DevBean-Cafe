@@ -11,9 +11,6 @@ export default function Shop() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     
-    const filtered =
-        active === 'All' ? products : products.filter((p) => p.category === active)
-
     //Load the products and the categories together when the page opens
     useEffect(() => {
         let ignore = false
@@ -46,6 +43,10 @@ export default function Shop() {
 
     // "All" is only a filter, it is not stored in the database
     const allCategories = [{ name: 'All', icon: '🍽️' }, ...categories]
+    
+    const filtered =
+        active === 'All' ? products : products.filter((p) => p.category === active)
+
 
     function calculateAverageRating(reviewList){
         const total = reviewList.reduce(
