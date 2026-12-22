@@ -47,6 +47,14 @@ export default function Shop() {
     const filtered =
         active === 'All' ? products : products.filter((p) => p.category === active)
 
+    if (loading) {
+        return (
+            <main className="min-h-[85vh] flex items-center justify-center px-6">
+                
+            </main>
+        )
+    }
+
     return (
         <main className="px-12 py-4 min-h-[85vh]">
             {/* ---------- Category pills ---------- */}
