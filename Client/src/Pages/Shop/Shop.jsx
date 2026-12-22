@@ -57,6 +57,10 @@ export default function Shop() {
         )
     }
 
+    if (error) {
+
+    }
+
     return (
         <main className="px-12 py-4 min-h-[85vh]">
             {/* ---------- Category pills ---------- */}
