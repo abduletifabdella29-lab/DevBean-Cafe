@@ -63,6 +63,9 @@ export default function Shop() {
                 <p role="alert" className="text-red-300 text-base font-['DM_Serif_Text']">
                     {error}
                 </p>
+                <p className="text-[#D7C6B9] text-sm font-['DM_Serif_Text']">
+                    Please check your connection and try again.
+                </p>
             </main>
         )
     }
