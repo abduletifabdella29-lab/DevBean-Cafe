@@ -58,7 +58,13 @@ export default function Shop() {
     }
 
     if (error) {
-
+        return (
+            <main className="min-h-[85vh] flex flex-col items-center justify-center gap-3 px-6 text-center">
+                <p role="alert" className="text-red-300 text-base font-['DM_Serif_Text']">
+                    {error}
+                </p>
+            </main>
+        )
     }
 
     return (
