@@ -49,12 +49,9 @@ export default function Shop() {
 
     if (loading) {
         return (
-            <main className="min-h-[85vh] flex flex-col items-center justify-center gap-3 px-6 text-center">
-                <p role="alert" className="text-red-300 text-base font-['DM_Serif_Text']">
-                    {error}
-                </p>
-                <p className="text-[#D7C6B9] text-sm font-['DM_Serif_Text']">
-                    Please check your connection and try again.
+            <main className="min-h-[85vh] flex items-center justify-center px-6">
+                <p className="text-[#D7C6B9] text-base font-['DM_Serif_Text']">
+                    Loading products...
                 </p>
             </main>
         )
