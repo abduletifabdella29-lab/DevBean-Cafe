@@ -106,7 +106,7 @@ export default function Shop() {
                         <div className="w-full h-32.5 bg-[#5a3a34] rounded overflow-hidden flex items-center justify-center text-[#C3C3C6] text-xs">
                             {p.image ? (
                                 <img
-                                    src={p.image}
+                                    src={`/images/products/${p.image}`}
                                     alt={p.name}
                                     className="w-full h-full object-cover"
                                 />
