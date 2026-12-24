@@ -89,6 +89,12 @@ export default function Shop() {
                 ))}
             </div>
 
+            {filtered.length === 0 && (
+                <p className="text-center text-[#D7C6B9] font-['DM_Serif_Text']">
+                    No products found.
+                </p>
+            )}
+
             {/* ---------- Product grid ---------- */}
             <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 {filtered.map((p) => (
