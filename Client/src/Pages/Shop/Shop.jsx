@@ -74,7 +74,7 @@ export default function Shop() {
         <main className="px-12 py-4 min-h-[85vh]">
             {/* ---------- Category pills ---------- */}
             <div className="flex justify-center flex-wrap gap-3 mb-8">
-                {categories.map((cat) => (
+                {allCategories.map((cat) => (
                     <button
                         key={cat.name}
                         onClick={() => setActive(cat.name)}
