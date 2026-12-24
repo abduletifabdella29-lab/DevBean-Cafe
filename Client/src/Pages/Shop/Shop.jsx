@@ -1,17 +1,15 @@
-
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { fetchCategories, fetchProducts } from '../../api/productApi.js'
 
 export default function Shop() {
-
     const [products, setProducts] = useState([])
     const [categories, setCategories] = useState([])
-    const [active, setActive] = useState('All');
+    const [active, setActive] = useState('All')
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
-    
-    //Load the products and the categories together when the page opens
+
+    // Load the products and the categories together when the page opens
     useEffect(() => {
         let ignore = false
 
@@ -38,12 +36,11 @@ export default function Shop() {
         return () => {
             ignore = true
         }
-        
     }, [])
 
     // "All" is only a filter, it is not stored in the database
     const allCategories = [{ name: 'All', icon: '🍽️' }, ...categories]
-    
+
     const filtered =
         active === 'All' ? products : products.filter((p) => p.category === active)
 
@@ -115,12 +112,12 @@ export default function Shop() {
                             )}
                         </div>
 
-                        <div className='flex'>
+                        <div className="flex">
                             <h3 className="text-white text-[20px] font-['DM_Serif_Text'] font-bold mt-3">
                                 {p.name}
                             </h3>
                             <p className="text-[#FFB74D] text-[14px] mt-4 ml-auto">
-                               // ★ {calculateAverageRating(reviewsByProduct[p.id] || []).toFixed(1)}
+                                ★ {Number(p.averageRating).toFixed(1)}
                             </p>
                         </div>
 
@@ -131,7 +128,7 @@ export default function Shop() {
                             ₹ {p.price}
                         </p>
 
-                        <div className='flex gap-1.5'>
+                        <div className="flex gap-1.5">
                             <button
                                 className="w-full mt-3 py-1.5 bg-[#FFB74D] text-black text-[13px] font-['Averia_Serif_Libre'] font-bold rounded cursor-pointer transition-all duration-300 hover:bg-[#ffa726]">
                                 Add to Cart
