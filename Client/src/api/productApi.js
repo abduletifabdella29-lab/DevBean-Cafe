@@ -17,7 +17,7 @@ export function fetchProducts() {
     return request('/products')
 }
 
-export function fetchCatagories() {
+export function fetchCategories() {
     return request('/products/categories')
 }
 
