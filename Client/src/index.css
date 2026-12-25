@@ -6,3 +6,34 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
     transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s;
 }
+
+
+/* ---------- DevBean animations ---------- */
+@keyframes devbean-steam {
+    0%   { opacity: 0; transform: translateY(8px); }
+    30%  { opacity: 0.9; }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes devbean-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@keyframes devbean-shake {
+    0%, 100% { transform: rotate(0); }
+    20%      { transform: rotate(-6deg); }
+    40%      { transform: rotate(6deg); }
+    60%      { transform: rotate(-4deg); }
+    80%      { transform: rotate(4deg); }
+}
+
+@keyframes devbean-bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+@keyframes devbean-fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
