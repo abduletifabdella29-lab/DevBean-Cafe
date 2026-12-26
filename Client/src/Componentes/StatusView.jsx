@@ -49,3 +49,40 @@ const variants = {
     error: { cupClass: 'devbean-shake grayscale', steam: false },
     empty: { cupClass: 'devbean-bob', steam: false },
 }
+
+export default function StatusView({
+    variant = 'loading',
+    title,
+    message,
+    detail,
+    fullPage = true,
+    children,
+}) {
+    const { cupClass, steam } = variants[variant]
+    const Wrapper = fullPage ? 'main' : 'div'
+
+    return (
+        <Wrapper
+            role={variant === 'error' ? 'alert' : 'status'}
+            className={`flex flex-col items-center justify-center gap-3 px-6 text-center devbean-fade-up ${
+                fullPage ? 'min-h-[85vh]' : 'py-12'
+            }`}
+        >
+            <CoffeeCup steam={steam} className={`w-28 h-28 ${cupClass}`} />
+
+            <h2 className="text-white text-[24px] font-['DM_Serif_Text']">{title}</h2>
+
+            {message && (
+                <p className="text-[#D7C6B9] text-base font-['DM_Serif_Text'] max-w-md">
+                    {message}
+                </p>
+            )}
+
+            {detail && (
+                <p className="text-[#8f8078] text-xs font-['DM_Serif_Text']">{detail}</p>
+            )}
+
+            {children}
+        </Wrapper>
+    )
+}
