@@ -43,3 +43,9 @@ export function CoffeeCup({ steam = true, className = '' }) {
         </svg>
     )
 }
+
+const variants = {
+    loading: { cupClass: 'devbean-float', steam: true },
+    error: { cupClass: 'devbean-shake grayscale', steam: false },
+    empty: { cupClass: 'devbean-bob', steam: false },
+}
