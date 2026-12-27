@@ -46,14 +46,14 @@ export default function Shop() {
         active === 'All' ? products : products.filter((p) => p.category === active)
 
     if (loading) {
-        return (
-            <main className="min-h-[85vh] flex items-center justify-center px-6">
-                <p className="text-[#D7C6B9] text-base font-['DM_Serif_Text']">
-                    Loading products...
-                </p>
-            </main>
-        )
-    }
+    return (
+        <StatusView
+            variant="loading"
+            title="Brewing your products..."
+            message="Fresh pastries and drinks are on their way."
+        />
+    )
+}
 
     if (error) {
         return (
