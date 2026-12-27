@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchCategories, fetchProducts } from '../../api/productApi.js'
+import StatusView from '../../Componentes/StatusView.jsx'
 
 export default function Shop() {
     const [products, setProducts] = useState([])
