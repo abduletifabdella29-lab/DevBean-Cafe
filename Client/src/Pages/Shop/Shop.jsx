@@ -88,9 +88,20 @@ export default function Shop() {
             </div>
 
             {filtered.length === 0 && (
-                <p className="text-center text-[#D7C6B9] font-['DM_Serif_Text']">
-                    No products found.
-                </p>
+                <StatusView
+                    variant="empty"
+                    fullPage={false}
+                    title="No products found"
+                    message="We do not have anything in this category yet."
+                >
+                    <button
+                        type="button"
+                        onClick={() => setActive('All')}
+                        className="mt-2 px-6 py-3 rounded border border-[#FFB74D] text-[#FFB74D] text-sm font-['DM_Serif_Text'] font-bold cursor-pointer transition-all duration-300 hover:bg-[#FFB74D] hover:text-black"
+                    >
+                        Show all products
+                    </button>
+                </StatusView>
             )}
 
             {/* ---------- Product grid ---------- */}
