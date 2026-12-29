@@ -1,17 +1,25 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FaArrowLeft } from 'react-icons/fa'
+import { CoffeeCup } from '../Componentes/StatusView.jsx'
 
 export default function NotFound() {
     const navigate = useNavigate()
     const location = useLocation()
 
+    // 'default' means the page was opened directly, so there is nowhere to go back to
     const canGoBack = location.key !== 'default'
 
     return (
-        <main className="min-h-[85vh] flex flex-col items-center justify-center gap-5 px-6 text-center">
-            <p className="text-[#FFB74D] text-[100px] font-['DM_Serif_Text'] leading-none">
-                404
-            </p>
+        <main className="min-h-[85vh] flex flex-col items-center justify-center gap-5 px-6 text-center devbean-fade-up">
+            {/* 4 (cup) 4 */}
+            <div
+                className="flex items-end justify-center gap-1 text-[#FFB74D] font-['DM_Serif_Text'] leading-none"
+                aria-label="404"
+            >
+                <span className="text-[110px]">4</span>
+                <CoffeeCup className="w-28 h-28 mb-1 devbean-float" />
+                <span className="text-[110px]">4</span>
+            </div>
 
             <h1 className="text-white text-[30px] font-['DM_Serif_Text']">
                 Page Not Found
