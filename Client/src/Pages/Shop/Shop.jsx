@@ -111,11 +111,15 @@ export default function Shop() {
             )}
 
             {/* ---------- Product grid ---------- */}
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {filtered.map((p) => (
+            <div
+                key={active}
+                className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+            >
+                {filtered.map((p, index) => (
                     <div
                         key={p.id}
-                        className="bg-[#3B2420] p-2 rounded-md flex flex-col"
+                        style={{ animationDelay: `${index * 60}ms` }}
+                        className="devbean-fade-up bg-[#3B2420] p-2 rounded-md flex flex-col"
                     >
                         {/* image */}
                         <div className="w-full h-32.5 bg-[#5a3a34] rounded overflow-hidden flex items-center justify-center text-[#C3C3C6] text-xs">
