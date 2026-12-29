@@ -28,11 +28,11 @@ export default function Menu() {
                 </div>
 
                 {/* ---------- Menu grid ---------- */}
-                <div className="grid grid-cols-4 gap-6">
-                    {filtered.map((item) => (
-                        <div
-                            key={item.id}
-                            className="bg-[#F5EBE0] rounded-md overflow-hidden flex flex-col"
+                <div key={active} className="grid grid-cols-4 gap-6">
+                    {filtered.map((item, index) => (
+                        <div key={item.id}
+                            style={{ animationDelay: `${index * 60}ms` }}
+                            className="devbean-fade-up bg-[#F5EBE0] rounded-md overflow-hidden flex flex-col"
                         >
                             {/* image */}
                             <div className="w-full h-48 bg-[#5a3a34] flex items-center justify-center text-[#C3C3C6] text-xs">
