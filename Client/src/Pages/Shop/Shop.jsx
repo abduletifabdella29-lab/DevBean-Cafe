@@ -52,19 +52,25 @@ export default function Shop() {
             title="Brewing your products..."
             message="Fresh pastries and drinks are on their way."
         />
-    )
-}
+        )
+    }
 
     if (error) {
-        return (
-            <main className="min-h-[85vh] flex flex-col items-center justify-center gap-3 px-6 text-center">
-                <p role="alert" className="text-red-300 text-base font-['DM_Serif_Text']">
-                    {error}
-                </p>
-                <p className="text-[#D7C6B9] text-sm font-['DM_Serif_Text']">
-                    Please check your connection and try again.
-                </p>
-            </main>
+    return (
+        <StatusView
+            variant="error"
+            title="Oops, the coffee spilled"
+            message="We could not load the products. Please check your connection and try again."
+            detail={error}
+        >
+            <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="mt-2 px-6 py-3 rounded bg-[#FFB74D] text-black text-sm font-['DM_Serif_Text'] font-bold cursor-pointer transition-all duration-300 hover:bg-[#ffa726]"
+            >
+                Try again
+            </button>
+        </StatusView>
         )
     }
 
