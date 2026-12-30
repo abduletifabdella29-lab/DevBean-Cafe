@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-    transition: background-color 50000s ease-in-out 0s, color 50000s ease-in-out 0s;
+    -webkit-box-shadow: 0 0 0 1000px #2A211E inset;
+    -webkit-text-fill-color: #F5EBE0;
+    caret-color: #F5EBE0;
+    transition: background-color 50000s ease-in-out 0s;
 }
 
 
