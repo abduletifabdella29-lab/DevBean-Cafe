@@ -19,6 +19,7 @@ export default function Detail() {
     const [submitting, setSubmitting] = useState(false)
     const [success, setSuccess] = useState('')
     const [showAllReviews, setShowAllReviews] = useState(false)
+    const [productError, setProductError] = useState('')
 
     // Load the reviews of this product from the database
     useEffect(() => {
