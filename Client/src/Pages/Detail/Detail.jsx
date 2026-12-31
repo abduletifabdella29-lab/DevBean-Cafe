@@ -21,6 +21,7 @@ export default function Detail() {
     const [showAllReviews, setShowAllReviews] = useState(false)
     const [productError, setProductError] = useState('')
     const [notFound, setNotFound] = useState(false)
+    const [related, setRelated] = useState([])
 
     // Load the reviews of this product from the database
     useEffect(() => {
