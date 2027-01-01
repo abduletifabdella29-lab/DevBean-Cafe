@@ -9,20 +9,61 @@ export default function Detail() {
     
     const { id } = useParams()
 
-    // const product = products.find((p) => p.id === Number(id))
+    // Product data
+    const [product, setProduct] = useState(null)
+    const [related, setRelated] = useState([])
+    const [notFound, setNotFound] = useState(false)
+    const [productError, setProductError] = useState('')
 
+    // Reviews and the review form
     const [reviewList, setReviewList] = useState([])
     const [name, setName] = useState('')
     const [rating, setRating] = useState('')
     const [comment, setComment] = useState('')
     const [error, setError] = useState('')
-    const [submitting, setSubmitting] = useState(false)
     const [success, setSuccess] = useState('')
+    const [submitting, setSubmitting] = useState(false)
     const [showAllReviews, setShowAllReviews] = useState(false)
-    const [productError, setProductError] = useState('')
-    const [notFound, setNotFound] = useState(false)
-    const [related, setRelated] = useState([])
-    const [product, setProduct] = useState(null)
+
+    // Load the product and its related products from the API
+    useEffect(() => {
+        let ignore = false
+
+        async function loadProduct() {
+            try {
+                const [productData, allProducts] = await Promise.all([
+                    fetchProduct(id),
+                    fetchProducts(),
+                ])
+
+                if (ignore) return
+
+                setProduct(productData)
+                setRelated(
+                    allProducts.filter(
+                        (p) => p.category === productData.category && p.id !== productData.id
+                    )
+                )
+                setNotFound(false)
+                setProductError('')
+            } catch (err) {
+                if (ignore) return
+
+                // 404 = no such product, 400 = invalid id (for example /product/abc)
+                if (err.status === 404 || err.status === 400) {
+                    setNotFound(true)
+                } else {
+                    setProductError(err.message)
+                }
+            }
+        }
+
+        loadProduct()
+
+        return () => {
+            ignore = true
+        }
+    }, [id])
 
     // Load the reviews of this product from the database
     useEffect(() => {
