@@ -9,7 +9,7 @@ export default function Detail() {
     
     const { id } = useParams()
 
-    const product = products.find((p) => p.id === Number(id))
+    // const product = products.find((p) => p.id === Number(id))
 
     const [reviewList, setReviewList] = useState([])
     const [name, setName] = useState('')
@@ -69,9 +69,9 @@ export default function Detail() {
     }
 
     // Related products: same category, excluding the current one
-    const related = products.filter(
-        (p) => p.category === product.category && p.id !== product.id
-    )
+    // const related = products.filter(
+    //     (p) => p.category === product.category && p.id !== product.id
+    // )
 
     // Average rating
     const total = reviewList.reduce((sum, r) => sum + r.rating, 0)
