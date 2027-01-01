@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { products } from '../Shop/ShopData.js'
+import { HiExclamationCircle } from 'react-icons/hi'
 import { fetchReviews, postReview } from '../../api/ReviewApi.js'
 import { fetchProduct, fetchProducts } from '../../api/productApi.js'
 import StatusView from '../../Componentes/StatusView.jsx'
