@@ -85,15 +85,12 @@ export default function Detail() {
         }
     }, [id])
 
-    // Scroll to the top whenever the product ID changes.
+    // Scroll to the top whenever the product id changes
     useEffect(() => {
-        window.scrollTo({
-        top: 0,
-        behavior: 'instant'
-        })
+        window.scrollTo({ top: 0, behavior: 'instant' })
     }, [id])
 
-    // successfull message timeout
+    // Hide the success message after 5 seconds
     useEffect(() => {
         if (!success) return
 
@@ -104,19 +101,49 @@ export default function Detail() {
         return () => clearTimeout(timer)
     }, [success])
 
-    // Redirect to the not-found page if the product does not exist
-    if (!product) {
-        return <Navigate to="*" replace />
+    // True while the product has not arrived yet, or while the old product is still on screen
+    const isLoading =
+        !notFound && !productError && (!product || product.id !== Number(id))
+
+    // Screens for the different states (all hooks are above this line)
+    if (notFound) {
+        return <Navigate to="/not-found" replace />
     }
 
-    // Related products: same category, excluding the current one
-    // const related = products.filter(
-    //     (p) => p.category === product.category && p.id !== product.id
-    // )
+    if (productError) {
+        return (
+            <StatusView
+                variant="error"
+                title="Oops, the coffee spilled"
+                message="We could not load this product. Please try again."
+                detail={productError}
+            >
+                <button
+                    type="button"
+                    onClick={() => window.location.reload()}
+                    className="mt-2 px-6 py-3 rounded bg-[#FFB74D] text-black text-sm font-['DM_Serif_Text'] font-bold cursor-pointer transition-all duration-300 hover:bg-[#ffa726]"
+                >
+                    Try again
+                </button>
+            </StatusView>
+        )
+    }
+
+    if (isLoading) {
+        return (
+            <StatusView
+                variant="loading"
+                title="Brewing the details..."
+                message="Getting this product ready for you."
+            />
+        )
+    }
 
     // Average rating
     const total = reviewList.reduce((sum, r) => sum + r.rating, 0)
     const average = reviewList.length === 0 ? 0 : total / reviewList.length
+
+    const visibleReviews = showAllReviews ? reviewList : reviewList.slice(0, 7)
 
     // Submit a new review
     async function handleSubmit(e) {
